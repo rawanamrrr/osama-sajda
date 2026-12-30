@@ -4,7 +4,7 @@ import { useLanguage } from "@/i18n";
 export const mapsUrl =
   "https://maps.app.goo.gl/EByeKB9MtTYF4kM2A";
 // .ics file: opens in the phone's own calendar app (Apple Calendar, Samsung, etc.).
-// Times are in UTC: 8:00 PM - 1:00 AM Cairo time (UTC+2) on Wednesday 27 Jan 2027.
+// Times are in UTC: 7:00 PM - 1:00 AM Cairo time (UTC+2) on Wednesday 27 Jan 2027.
 const CRLF = String.fromCharCode(13, 10);
 const icsLines = [
   "BEGIN:VCALENDAR",
@@ -14,7 +14,7 @@ const icsLines = [
   "BEGIN:VEVENT",
   "UID:engagement-osama-sajda-20270127@invitation",
   "DTSTAMP:20261230T000000Z",
-  "DTSTART:20270127T180000Z",
+  "DTSTART:20270127T170000Z",
   "DTEND:20270127T230000Z",
   "SUMMARY:Engagement - Osama & Sajda",
   "LOCATION:La Terrasse\\, Hilton Alexandria King's Ranch\\, King Mariout\\, Alexandria\\, Egypt",

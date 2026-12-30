@@ -3,8 +3,8 @@ import { Reveal } from "@/components/Reveal";
 import { useLanguage } from "@/i18n";
 import { CountdownItem } from "@/sections/CountdownSection/components/CountdownItem";
 
-// Wednesday 27 Jan 2027, 8:00 PM Cairo time (UTC+2).
-const EVENT_DATE = new Date("2027-01-27T20:00:00+02:00").getTime();
+// Wednesday 27 Jan 2027, 7:00 PM Cairo time (UTC+2).
+const EVENT_DATE = new Date("2027-01-27T19:00:00+02:00").getTime();
 
 const getRemaining = () => {
   const diff = Math.max(EVENT_DATE - Date.now(), 0);
