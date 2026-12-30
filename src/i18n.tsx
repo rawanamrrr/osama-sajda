@@ -1,0 +1,230 @@
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { loadFonts } from "@/fonts";
+
+export type Lang = "en" | "ar";
+
+// Add new keys here and use them with t("key") in any component.
+const translations = {
+  en: {
+    "hero.weAreGettingMarried": "We are getting engaged",
+    "hero.together": "Together with our families",
+    "invite.text": "Now, we’d love nothing more than to celebrate this beautiful moment surrounded by the people who make our lives even more special.",
+    "hero.day": "Wednesday, January 27th",
+    "hero.time": "At 8:00 PM",
+    "hero.shortDate": "27.01.2027",
+    "hero.city": "Alexandria, Egypt",
+    "hero.rsvp": "Confirm your attendance",
+    "overlay.tapToOpen": "Tap to open",
+    "lang.switchTo": "Switch language",
+    "count.days": "Days",
+    "count.hours": "Hours",
+    "count.minutes": "Minutes",
+    "count.seconds": "Seconds",
+    "count.title": "Countdown",
+    "count.subtitle": "To the most special day of our lives",
+    "day.title": "Day details",
+    "day.subtitle": "Everything you need to know",
+    "map.road": "Borg El Arab Road",
+    "loc.maps": "Open in Maps",
+    "loc.calendar": "Add to calendar",
+    "dress.title": "Dress Code",
+    "dress.desc": "Your best outfit, your best moves,\nyour best excuse to celebrate.",
+    "acc.title": "Accommodation",
+    "acc.subtitle": "Where to stay",
+    "acc.optA": "Option A",
+    "acc.optB": "Option B",
+    "acc.locA": " Port Andratx · coast, seaside atmosphere",
+    "acc.locB": " Inland Mallorca · 10 min from the wedding",
+    "acc.aPre": "Type: ",
+    "acc.aBold": "Aparthotel",
+    "acc.aSuf": " (usually cheaper). There are apartments for 2 and for 4 people.",
+    "acc.bPre": "Prettier and ",
+    "acc.bBold": "with a pool",
+    "tr.title": "Transport",
+    "tr.subtitle": "How to get there",
+    "tr.before": "We will provide a",
+    "tr.bus": "round-trip bus",
+    "tr.after": "so you don't have to worry about transportation.",
+    "gift.title": "Gifts",
+    "gift.subtitle": "A gift with love",
+    "gift.desc": "Your presence is our greatest gift. For those who wish to give us a gift, you can do so in the following ways:",
+    "gift.envelope": "Envelope",
+    "gift.preferred": "preferred",
+    "gift.bank": "Bank transfer",
+    "credit.madeBy": "Made with love by",
+    "rsvp.subtitle": "We look forward to celebrating with you",
+    "rsvp.attend": "Will you attend? *",
+    "rsvp.yes": "Yes, I will attend",
+    "rsvp.no": "No, I can't attend",
+    "rsvp.name": "Full name *",
+    "names.and": "&",
+    "rsvp.namePh": "Your name",
+    "rsvp.message": "Message for the couple (optional)",
+    "rsvp.messagePh": "Write a few words...",
+    "rsvp.send": "Send confirmation",
+    "rsvp.thanks": "Thank you! We have received your confirmation.",
+    "rsvp.sending": "Sending...",
+    "rsvp.error": "Something went wrong. Please try again.",
+    "rsvp.written": "Written message",
+    "rsvp.drawn": "Handwritten message",
+    "rsvp.undo": "Undo",
+    "rsvp.clear": "Clear",
+    "rsvp.penColor": "Pen color",
+    "photos.title": "Share your photos",
+    "photos.subtitle": "After the engagement, add the photos and videos you took to our shared album",
+    "photos.scan": "Scan with your phone camera",
+    "photos.qr": "QR code of the photo album",
+    "photos.upload": "Upload photos",
+    "names.first": "Osama",
+    "names.second": "Sajda",
+    "hero.date": "Wednesday, January 27, 2027 · 8:00 PM",
+    "loc.hours": "Wednesday, January 27th · 8:00 PM",
+    "venue.name": "La Terrasse",
+    "venue.hotel": "Hilton King's Ranch",
+    "venue.address": "Borg El Arab Road, King Mariout, Alexandria",
+  },
+  ar: {
+    "hero.weAreGettingMarried": "نتشرف بدعوتكم لحفل خطوبتنا",
+    "hero.together": "بحضور الأهل والأحبة",
+    "invite.text": "والآن، لا شيء يسعدنا أكثر من أن نحتفل بهذه اللحظة الجميلة محاطين بالأشخاص الذين يجعلون حياتنا أجمل.",
+    "hero.day": "الأربعاء، ٢٧ يناير",
+    "hero.time": "الساعة ٨:٠٠ مساءً",
+    "hero.shortDate": "٢٧ يناير ٢٠٢٧",
+    "hero.city": "الإسكندرية، مصر",
+    "hero.rsvp": "أكد حضورك",
+    "overlay.tapToOpen": "اضغط للفتح",
+    "lang.switchTo": "تغيير اللغة",
+    "count.days": "أيام",
+    "count.hours": "ساعات",
+    "count.minutes": "دقائق",
+    "count.seconds": "ثوانٍ",
+    "count.title": "العد التنازلي",
+    "count.subtitle": "إلى أجمل يوم في حياتنا",
+    "day.title": "تفاصيل اليوم",
+    "day.subtitle": "كل ما تحتاج إلى معرفته",
+    "map.road": "طريق برج العرب",
+    "loc.maps": "افتح في الخرائط",
+    "loc.calendar": "أضف إلى التقويم",
+    "dress.title": "قواعد اللباس",
+    "dress.desc": "أجمل إطلالة، وأحلى رقصة،\nوأجمل سبب للاحتفال.",
+    "acc.title": "الإقامة",
+    "acc.subtitle": "أين تقيمون",
+    "acc.optA": "الخيار أ",
+    "acc.optB": "الخيار ب",
+    "acc.locA": " بورت أندراتش · ساحلية بأجواء بحرية",
+    "acc.locB": " داخل مايوركا · على بعد 10 دقائق من الحفل",
+    "acc.aPre": "النوع: ",
+    "acc.aBold": "شقق فندقية",
+    "acc.aSuf": " (عادةً أوفر). تتوفر شقق لشخصين وأربعة أشخاص.",
+    "acc.bPre": "أجمل و",
+    "acc.bBold": "مع مسبح",
+    "tr.title": "المواصلات",
+    "tr.subtitle": "كيف تصلون",
+    "tr.before": "سنوفر",
+    "tr.bus": "حافلة ذهاب وإياب",
+    "tr.after": "حتى لا تقلقوا بشأن المواصلات.",
+    "gift.title": "الهدايا",
+    "gift.subtitle": "هدية بكل محبة",
+    "gift.desc": "حضوركم هو أعظم هدية لنا. ولمن يرغب في تقديم هدية، يمكنه ذلك بالطرق التالية:",
+    "gift.envelope": "ظرف",
+    "gift.preferred": "مفضّل",
+    "gift.bank": "تحويل بنكي",
+    "credit.madeBy": "صُنع بحب بواسطة",
+    "rsvp.subtitle": "نتطلع للاحتفال معكم",
+    "rsvp.attend": "هل ستحضر؟ *",
+    "rsvp.yes": "نعم، سأحضر",
+    "rsvp.no": "لا، لن أستطيع الحضور",
+    "rsvp.name": "الاسم الكامل *",
+    "names.and": "و",
+    "rsvp.namePh": "اسمك",
+    "rsvp.message": "رسالة للعروسين (اختياري)",
+    "rsvp.messagePh": "اكتب بضع كلمات...",
+    "rsvp.send": "إرسال التأكيد",
+    "rsvp.thanks": "شكرًا لكم! لقد استلمنا تأكيدكم.",
+    "rsvp.sending": "جارٍ الإرسال...",
+    "rsvp.error": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "rsvp.written": "رسالة مكتوبة",
+    "rsvp.drawn": "رسالة بخط اليد",
+    "rsvp.undo": "تراجع",
+    "rsvp.clear": "مسح",
+    "rsvp.penColor": "لون القلم",
+    "photos.title": "شاركونا صوركم",
+    "photos.subtitle": "بعد الخطوبة، أضيفوا الصور والفيديوهات التي التقطتموها إلى ألبومنا المشترك",
+    "photos.scan": "امسحوا الرمز بكاميرا الهاتف",
+    "photos.qr": "رمز ألبوم الصور",
+    "photos.upload": "رفع الصور",
+    "names.first": "أسامة",
+    "names.second": "سجدة",
+    "hero.date": "الأربعاء، ٢٧ يناير ٢٠٢٧ · ٨:٠٠ م",
+    "loc.hours": "الأربعاء، ٢٧ يناير · ٨:٠٠ مساءً",
+    "venue.name": "لا تيراس",
+    "venue.hotel": "هيلتون كينجز رانش",
+    "venue.address": "طريق برج العرب، كينج مريوط، الإسكندرية",
+  },
+} as const;
+
+export type TranslationKey = keyof (typeof translations)["en"];
+
+type LanguageContextValue = {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  t: (key: TranslationKey) => string;
+};
+
+const LanguageContext = createContext<LanguageContextValue | null>(null);
+
+const readStoredLang = (): Lang => {
+  try {
+    return localStorage.getItem("lang") === "ar" ? "ar" : "en";
+  } catch {
+    return "en";
+  }
+};
+
+export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+  const [lang, setLangState] = useState<Lang>(readStoredLang);
+
+  const wanted = useRef(lang);
+
+  // Before paint, so the new text never shows for a moment in the old language's font.
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
+
+  // Fetch the other language's fonts in the background once the page itself has loaded.
+  useEffect(() => {
+    loadFonts(lang);
+    const loadOther = () => loadFonts(lang === "ar" ? "en" : "ar");
+    if (document.readyState === "complete") {
+      loadOther();
+      return;
+    }
+    window.addEventListener("load", loadOther, { once: true });
+    return () => window.removeEventListener("load", loadOther);
+  }, [lang]);
+
+  // Switch only when the fonts are ready (or after 3s on a very slow connection).
+  const setLang = (next: Lang) => {
+    wanted.current = next;
+    const timeout = new Promise((resolve) => window.setTimeout(resolve, 3000));
+    Promise.race([loadFonts(next), timeout]).then(() => {
+      if (wanted.current === next) setLangState(next);
+    });
+    try {
+      localStorage.setItem("lang", next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const t = (key: TranslationKey) => translations[lang][key];
+
+  return <LanguageContext.Provider value={{ lang, setLang, t }}>{children}</LanguageContext.Provider>;
+};
+
+export const useLanguage = () => {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error("useLanguage must be used inside LanguageProvider");
+  return ctx;
+};

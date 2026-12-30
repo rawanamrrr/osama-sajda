@@ -1,0 +1,23 @@
+import { HeroSection } from "@/sections/HeroSection";
+import { InvitationSection } from "@/sections/InvitationSection";
+import { CountdownSection } from "@/sections/CountdownSection";
+import { DayDetailsSection } from "@/sections/DayDetailsSection";
+import { DovesSection } from "@/sections/DovesSection";
+import { RsvpSection } from "@/sections/RsvpSection";
+import { PhotosSection } from "@/sections/PhotosSection";
+import { FooterSection } from "@/sections/FooterSection";
+
+export const MainContent = () => {
+  return (
+    <main className="bg-[#F5EFE6] box-border caret-transparent outline-[3px]">
+      <HeroSection />
+      <InvitationSection />
+      <CountdownSection />
+      <DayDetailsSection />
+      <DovesSection />
+      <RsvpSection />
+      <PhotosSection />
+      <FooterSection />
+    </main>
+  );
+};
