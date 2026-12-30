@@ -7,8 +7,6 @@ import { QrCode } from "@/sections/PhotosSection/components/QrCode";
 // Guests add their photos of the evening to the couple's shared album.
 export const PhotosSection = () => {
   const { t } = useLanguage();
-  if (!albumUrl) return null;
-
   return (
     <section id="photos" className="bg-[#F5EFE6] px-6 pb-10 pt-2 text-center text-[#4A101D] md:pb-14">
       <Reveal>
