@@ -7,7 +7,7 @@ type LaceEdgeProps = {
   pageColor: string;
 };
 
-const BURGUNDY = "#6C2738";
+const BURGUNDY = "#52171A";
 
 // Full-width lace strip. The pattern repeats seamlessly: once on phones, more on wider screens (--n).
 export const LaceEdge = ({ side, pageColor }: LaceEdgeProps) => {

@@ -5,8 +5,8 @@ const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // Invitation palette (burgundy & light beige, same as the website).
-const BURGUNDY = "#4A101D";
-const CLARET = "#741E30";
+const BURGUNDY = "#52171A";
+const CLARET = "#662428";
 const BEIGE = "#F5EFE6";
 const PAPER = "#FAF6EF";
 const GOLD = "#C5A267";
@@ -37,7 +37,7 @@ export const buildRsvpEmail = ({ name, attending, message, hasDrawing, siteUrl, 
 
   const badge = yes
     ? `<span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#e3ead8;color:#2f5a2a;font:bold 13px ${SERIF};">✓ Will attend</span>`
-    : `<span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#f4dce0;color:#6B1D2F;font:bold 13px ${SERIF};">✕ Can't attend</span>`;
+    : `<span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#f4dce0;color:#52171A;font:bold 13px ${SERIF};">✕ Can't attend</span>`;
 
   const messageBlock = message
     ? `<div dir="auto" style="margin-top:6px;padding:14px 16px;background:${BEIGE};border-left:3px solid ${CLARET};border-radius:4px;font:16px/1.6 ${SERIF};color:${BURGUNDY};">${escapeHtml(message).replace(/\n/g, "<br>")}</div>`

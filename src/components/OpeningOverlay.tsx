@@ -168,7 +168,7 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
       ref={overlayRef}
       onClick={start}
       onTouchStart={start}
-      className={`cursor-pointer transition-opacity duration-700 ${closing ? "pointer-events-none opacity-0" : "opacity-100"} fixed touch-none overflow-hidden bg-[#6C2738] box-border caret-transparent outline-[3px] z-50 inset-0`}
+      className={`cursor-pointer transition-opacity duration-700 ${closing ? "pointer-events-none opacity-0" : "opacity-100"} fixed touch-none overflow-hidden bg-[#52171A] box-border caret-transparent outline-[3px] z-50 inset-0`}
     >
       <video
         ref={videoRef}

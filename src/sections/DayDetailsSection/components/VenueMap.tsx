@@ -25,9 +25,9 @@ export const VenueMap = () => {
         <svg
           viewBox="0 0 24 32"
           aria-hidden="true"
-          className="absolute left-[58%] top-[50%] w-6 -translate-x-1/2 -translate-y-full drop-shadow-[0_2px_2px_rgba(91,21,35,0.35)] md:w-9"
+          className="absolute left-[58%] top-[50%] w-6 -translate-x-1/2 -translate-y-full drop-shadow-[0_2px_2px_rgba(82,23,26,0.35)] md:w-9"
         >
-          <path d="M12 31S1 18.5 1 11.5a11 11 0 0 1 22 0C23 18.5 12 31 12 31z" fill="#6C2738" stroke="#F9F4EC" strokeWidth="1.5" />
+          <path d="M12 31S1 18.5 1 11.5a11 11 0 0 1 22 0C23 18.5 12 31 12 31z" fill="#52171A" stroke="#F9F4EC" strokeWidth="1.5" />
           <circle cx="12" cy="11.5" r="4" fill="#F9F4EC" />
         </svg>
         <span className={`${labelClass} left-[58%] top-[55.5%] text-[14px] font-semibold md:text-[21px]`}>

@@ -5,8 +5,8 @@ import { DrawingPad } from "@/sections/RsvpSection/components/DrawingPad";
 import { AttendanceOptions } from "@/sections/RsvpSection/components/AttendanceOptions";
 
 const fieldClass =
-  "w-full rounded-md border border-[#5B1523]/15 bg-[#EDE3D2] px-4 py-3 text-sm text-[#4A101D] placeholder:text-[#4A101D]/45 outline-none focus:border-[#5B1523]/50";
-const labelClass = "mb-2 block text-sm text-[#4A101D]";
+  "w-full rounded-md border border-[#52171A]/15 bg-[#EDE3D2] px-4 py-3 text-sm text-[#52171A] placeholder:text-[#52171A]/45 outline-none focus:border-[#52171A]/50";
+const labelClass = "mb-2 block text-sm text-[#52171A]";
 
 export const RsvpForm = () => {
   const { t } = useLanguage();
@@ -43,7 +43,7 @@ export const RsvpForm = () => {
 
   if (sent) {
     return (
-      <div className="rounded-xl border border-[#C5A267]/30 bg-[#FAF6EF] px-6 py-12 text-center text-[#4A101D] shadow-sm">
+      <div className="rounded-xl border border-[#C5A267]/30 bg-[#FAF6EF] px-6 py-12 text-center text-[#52171A] shadow-sm">
         <p className="text-xl">{t("rsvp.thanks")}</p>
       </div>
     );
@@ -79,8 +79,8 @@ export const RsvpForm = () => {
               aria-pressed={messageType === type}
               className={`flex-1 rounded-md border py-2 text-xs transition-colors ${
                 messageType === type
-                  ? "border-[#5B1523] bg-[#5B1523] text-[#FAF6EF]"
-                  : "border-[#5B1523]/20 bg-transparent text-[#4A101D]"
+                  ? "border-[#52171A] bg-[#52171A] text-[#FAF6EF]"
+                  : "border-[#52171A]/20 bg-transparent text-[#52171A]"
               }`}
             >
               {t(type === "written" ? "rsvp.written" : "rsvp.drawn")}
@@ -106,7 +106,7 @@ export const RsvpForm = () => {
       <button
         type="submit"
         disabled={sending}
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-[#5B1523] px-4 py-3 text-sm text-[#FAF6EF] transition-colors hover:bg-[#4A101D] disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-[#52171A] px-4 py-3 text-sm text-[#FAF6EF] transition-colors hover:bg-[#662428] disabled:opacity-60"
       >
         <Send size={16} />
         {sending ? t("rsvp.sending") : t("rsvp.send")}

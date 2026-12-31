@@ -40,7 +40,7 @@ export const LocationActions = () => {
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${buttonClass} border-[#5B1523] bg-[#5B1523] text-[#F5EFE6] hover:bg-[#6C2738]`}
+        className={`${buttonClass} border-[#52171A] bg-[#52171A] text-[#F5EFE6] hover:bg-[#662428]`}
       >
         <MapPin size={17} strokeWidth={1.5} aria-hidden="true" />
         {t("loc.maps")}
@@ -48,7 +48,7 @@ export const LocationActions = () => {
       <a
         href={calendarUrl}
         download="engagement.ics"
-        className={`${buttonClass} border-[#5B1523]/40 text-[#5B1523] hover:bg-[#5B1523]/5`}
+        className={`${buttonClass} border-[#52171A]/40 text-[#52171A] hover:bg-[#52171A]/5`}
       >
         <CalendarDays size={17} strokeWidth={1.5} aria-hidden="true" />
         {t("loc.calendar")}

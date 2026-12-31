@@ -8,7 +8,7 @@ const FONTS: Record<Lang, { faces: string[]; sample: string }> = {
   },
   ar: {
     faces: ['400 16px "XB Shafigh"', '700 16px "XB Shafigh"', '400 16px "Aref Ruqaa"'],
-    sample: "أسامة و سجدة ٢٧",
+    sample: "أسامة و ساجده ٢٧",
   },
 };
 

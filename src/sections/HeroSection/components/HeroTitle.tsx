@@ -60,16 +60,17 @@ const NAME_PARTS = [
   { part: "second", key: "names.second", delay: 0.4, arabicSize: "" },
 ] as const;
 
-// Sizes follow the screen height (--u) so the whole card always fits inside the lace frame.
+// Centred on the card, between its top edge and the point of the envelope.
+// Sizes follow the screen height (--u) so everything always fits there.
 export const HeroTitle = () => {
   const { t, lang } = useLanguage();
   return (
     <div
-      className="absolute inset-x-0 top-[21.5%] z-10 flex flex-col items-center text-center text-[#5B1523]"
+      className="absolute inset-x-0 bottom-[19.5%] top-[4.5%] z-10 flex flex-col items-center justify-center text-center text-[#52171A]"
       style={{ "--u": "clamp(5.4px, min(1svh, 2.05vw), 10.5px)" } as CSSProperties}
     >
       <GoldInk />
-      <Reveal as="p" trigger="intro" duration={0.5} className="text-[calc(var(--u)*1.95)] uppercase leading-none tracking-[0.05em] text-[#5B1523]/85 rtl:text-[calc(var(--u)*2.7)]">
+      <Reveal as="p" trigger="intro" duration={0.5} className="text-[calc(var(--u)*1.95)] uppercase leading-none tracking-[0.05em] text-[#52171A]/85 rtl:text-[calc(var(--u)*2.7)]">
         {t("hero.weAreGettingMarried")}
       </Reveal>
       <h1 className="mt-[calc(var(--u)*3.2)] flex flex-col font-names font-normal text-[#A57E4D] ltr:gap-[calc(var(--u)*1.6)] rtl:text-[calc(var(--u)*6.2)] rtl:leading-[1.3]">

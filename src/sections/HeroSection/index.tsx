@@ -1,6 +1,5 @@
 import { HERO_HEIGHT, HeroVideo } from "@/sections/HeroSection/components/HeroVideo";
 import { HeroTitle } from "@/sections/HeroSection/components/HeroTitle";
-import { HeroRsvpButton } from "@/sections/HeroSection/components/HeroRsvpButton";
 
 export const HeroSection = () => {
   return (
@@ -9,7 +8,6 @@ export const HeroSection = () => {
         <HeroVideo />
       </div>
       <HeroTitle />
-      <HeroRsvpButton />
     </section>
   );
 };
